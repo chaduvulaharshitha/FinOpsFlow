@@ -221,4 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-'nvenv/'ndata/'n*.duckdb'n*.duckdb.wal'nlogs/'ntarget/'n__pycache__/
+venv/
+data/
+*.duckdb
+*.duckdb.wal
+logs/
+target/
