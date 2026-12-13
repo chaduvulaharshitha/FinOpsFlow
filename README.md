@@ -1,5 +1,4 @@
 # FinOpsFlow
-<<<<<<< HEAD
 
 ## Cloud Cost Intelligence & Unit Economics Engine
 
@@ -16,6 +15,3 @@ and understand cost efficiency.
 
 ### Project Status
 Project initialization.
-=======
-FinOpsFlow is a data analytics project focused on financial operations, cost optimization, expense tracking .
->>>>>>> b7447765a2e520dcc47a1ddf168bb440d4715ac8
