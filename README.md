@@ -15,3 +15,7 @@ and understand cost efficiency.
 
 ### Project Status
 Project initialization.
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b4be36ff049fc282506526fcedd47a93638ab45
