@@ -1,0 +1,91 @@
+======================================================================
+FINOPSFLOW NORMALIZATION AUDIT
+======================================================================
+
+1. SAME SCHEMA PROOF: one AWS EC2 row and one Azure VM row
+
+AWS EC2 - RAW (CUR format)
+   line_item_usage_account_id   444444444444
+   line_item_usage_start_date   2026-11-14 17:00:00
+   line_item_product_code       AmazonEC2
+   line_item_resource_id        res-01624
+   product_region               us-east-1
+   line_item_line_item_type     SavingsPlanCoveredUsage
+   line_item_usage_amount       84.763
+   line_item_unblended_cost     8.137246
+   savings_plan_effective_cost  5.858817
+
+AWS EC2 - AFTER (FOCUS format)
+   ProviderName                 AWS
+   BillingAccountId             444444444444
+   BillingCurrency              USD
+   ChargePeriodStart            2026-11-14 17:00:00
+   ChargeCategory               Usage
+   ServiceName                  AmazonEC2
+   ServiceCategory              Compute
+   RegionId                     us-east-1
+   ResourceId                   res-01624
+   ConsumedQuantity             84.763
+   BilledCost                   8.137246
+   EffectiveCost                5.858817
+
+Azure VM - RAW (Azure format)
+   Date                         2026-10-02
+   SubscriptionId               sub-bbbb-2222
+   MeterCategory                Virtual Machines
+   ResourceId                   vm-00912
+   ResourceLocation             centralindia
+   ChargeType                   Purchase
+   Quantity                     11.087
+   CostInBillingCurrency        1.1087
+   EffectivePrice               0.090000
+
+Azure VM - AFTER (FOCUS format)
+   ProviderName                 Azure
+   BillingAccountId             sub-bbbb-2222
+   BillingCurrency              USD
+   ChargePeriodStart            2026-10-02 00:00:00
+   ChargeCategory               Purchase
+   ServiceName                  Virtual Machines
+   ServiceCategory              Compute
+   RegionId                     centralindia
+   ResourceId                   vm-00912
+   ConsumedQuantity             11.087
+   BilledCost                   1.1087
+   EffectiveCost                0.99783
+
+2. RECONCILIATION: raw totals vs FOCUS totals
+   AWS: rows raw=5,000,000 focus=5,000,000
+        BilledCost    raw=19,248,310.43 focus=19,248,310.43
+        EffectiveCost raw=17,454,956.53 focus=17,454,956.53
+        Result: PASS
+   Azure: rows raw=5,000,000 focus=5,000,000
+        BilledCost    raw=19,207,543.04 focus=19,207,543.04
+        EffectiveCost raw=18,569,240.37 focus=18,569,240.37
+        Result: PASS
+
+3. SERVICE MAPPING (provider service -> FOCUS ServiceCategory)
+   AWS    AmazonEC2                    -> Compute
+   AWS    AWSLambda                    -> Compute
+   Azure  Functions                    -> Compute
+   Azure  Virtual Machines             -> Compute
+   AWS    AmazonRDS                    -> Databases
+   Azure  SQL Database                 -> Databases
+   AWS    AmazonCloudFront             -> Networking
+   Azure  Content Delivery Network     -> Networking
+   AWS    AmazonS3                     -> Storage
+   Azure  Storage                      -> Storage
+
+4. CROSS-CLOUD COMPARISON: EffectiveCost by ServiceCategory (Sep-Nov)
+   Category                  AWS            Azure
+   Compute          4,725,357.73     4,885,677.96
+   Databases        7,790,071.65     8,804,135.53
+   Networking       3,884,564.72     3,904,727.83
+   Storage          1,054,962.43       974,699.06
+
+5. DBT SUMMARY TABLES
+   daily_cost_by_account      819 rows
+   daily_cost_by_service      910 rows
+   monthly_cost_summary       24 rows
+
+OVERALL RESULT: PASS
