@@ -1,0 +1,17 @@
+======================================================================
+FINOPSFLOW QUERY BENCHMARK
+======================================================================
+DuckDB version : 2.0.1
+Python version : 3.12.10
+Rows in focus_billing : 10,000,000
+Each query run 5 times
+
+Q1 Monthly EffectiveCost, all rows       best 0.141s  avg 0.148s  worst 0.165s
+Q2 Cost by cloud and service category    best 0.068s  avg 0.095s  worst 0.188s
+Q3 Daily cost by account                 best 0.063s  avg 0.077s  worst 0.129s
+Q4 Filtered: EC2 in October              best 0.011s  avg 0.013s  worst 0.015s
+Q5 Top 10 resources by cost              best 0.020s  avg 0.040s  worst 0.112s
+Q6 Dashboard read from summary table     best 0.001s  avg 0.001s  worst 0.002s
+
+Mentor target: monthly cost over 10 million rows in under 1 second
+Q1 best time: 0.141s -> PASS
