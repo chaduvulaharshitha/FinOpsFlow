@@ -1,0 +1,72 @@
+# FinOpsFlow Data Dictionary
+
+All data is synthetic. Period covered: 2026-09-01 to 2026-11-30.
+
+## 1. Raw Tables (as loaded, unchanged)
+
+### raw_aws_cur (5,000,000 rows, AWS Cost and Usage Report style)
+
+| Column | Type | Meaning |
+|---|---|---|
+| line_item_usage_account_id | text | AWS account id |
+| line_item_usage_start_date | timestamp | Start of the usage hour |
+| line_item_product_code | text | AWS service (AmazonEC2, AmazonS3, AmazonRDS, AWSLambda, AmazonCloudFront) |
+| line_item_resource_id | text | Resource that generated the charge |
+| product_region | text | AWS region |
+| line_item_line_item_type | text | Usage, SavingsPlanCoveredUsage or DiscountedUsage |
+| line_item_usage_amount | number | Quantity used |
+| line_item_unblended_cost | number | Cost as billed |
+| savings_plan_effective_cost | number | Cost after savings plan discount |
+
+### raw_azure_billing (5,000,000 rows, Azure cost export style)
+
+| Column | Type | Meaning |
+|---|---|---|
+| Date | date | Day of the charge |
+| SubscriptionId | text | Azure subscription id |
+| MeterCategory | text | Azure service (Virtual Machines, Storage, SQL Database, Functions, Content Delivery Network) |
+| ResourceId | text | Resource that generated the charge |
+| ResourceLocation | text | Azure region |
+| ChargeType | text | Usage or Purchase |
+| Quantity | number | Quantity used |
+| CostInBillingCurrency | number | Cost as billed |
+| EffectivePrice | number | Price per unit after discounts |
+
+## 2. FOCUS Table: focus_billing (10,000,000 rows)
+
+| FOCUS column | AWS source | Azure source | Meaning |
+|---|---|---|---|
+| ProviderName | fixed 'AWS' | fixed 'Azure' | Cloud provider |
+| BillingAccountId | line_item_usage_account_id | SubscriptionId | Account that is billed |
+| BillingCurrency | fixed 'USD' | fixed 'USD' | Currency of costs |
+| ChargePeriodStart | line_item_usage_start_date | Date (cast to timestamp) | Start of the charge period |
+| ChargeCategory | mapped from line_item_line_item_type | mapped from ChargeType | Usage, Purchase or Adjustment |
+| ServiceName | line_item_product_code | MeterCategory | Provider's own service name |
+| ServiceCategory | mapped from product code | mapped from MeterCategory | Compute, Storage, Databases or Networking |
+| RegionId | product_region | ResourceLocation | Region of the resource |
+| ResourceId | line_item_resource_id | ResourceId | Resource id |
+| ConsumedQuantity | line_item_usage_amount | Quantity | Amount of usage |
+| BilledCost | line_item_unblended_cost | CostInBillingCurrency | Cost as billed |
+| EffectiveCost | savings_plan_effective_cost | Quantity x EffectivePrice | Cost after discounts |
+
+### Service category mapping
+
+| ServiceCategory | AWS | Azure |
+|---|---|---|
+| Compute | AmazonEC2, AWSLambda | Virtual Machines, Functions |
+| Storage | AmazonS3 | Storage |
+| Databases | AmazonRDS | SQL Database |
+| Networking | AmazonCloudFront | Content Delivery Network |
+
+## 3. Summary Tables (built by dbt from focus_billing)
+
+| Table | One row per | Main columns |
+|---|---|---|
+| daily_cost_by_account | day, cloud, account | ChargeDate, ProviderName, BillingAccountId, BilledCost, EffectiveCost, ChargeLines |
+| daily_cost_by_service | day, cloud, service | ChargeDate, ProviderName, ServiceCategory, ServiceName, BilledCost, EffectiveCost, ConsumedQuantity, ChargeLines |
+| monthly_cost_summary | month, cloud, category | ChargeMonth, ProviderName, ServiceCategory, BilledCost, EffectiveCost, ChargeLines, PctOfMonth |
+
+## 4. Known Facts About the Data
+
+- EffectiveCost is never higher than BilledCost.
+- An EC2 cost spike (about 8 times normal) is planted on 2026-10-16 for anomaly detection.

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: daily_cost_by_account
+    description: "Daily BilledCost and EffectiveCost per cloud and billing account. Built from focus_billing."
+    columns:
+      - name: ChargeDate
+        description: "Calendar day of the charge."
+      - name: ProviderName
+        description: "AWS or Azure."
+      - name: BillingAccountId
+        description: "AWS account id or Azure subscription id."
+      - name: BilledCost
+        description: "Sum of BilledCost for the day."
+      - name: EffectiveCost
+        description: "Sum of EffectiveCost for the day."
+      - name: ChargeLines
+        description: "Number of charge lines behind the totals."
+
+  - name: daily_cost_by_service
+    description: "Daily cost per cloud, service category and service. Feeds the dashboard and anomaly detection."
+    columns:
+      - name: ChargeDate
+        description: "Calendar day of the charge."
+      - name: ProviderName
+        description: "AWS or Azure."
+      - name: ServiceCategory
+        description: "FOCUS group: Compute, Storage, Databases or Networking."
+      - name: ServiceName
+        description: "Provider's own service name."
+      - name: BilledCost
+        description: "Sum of BilledCost for the day."
+      - name: EffectiveCost
+        description: "Sum of EffectiveCost for the day."
+      - name: ConsumedQuantity
+        description: "Sum of usage quantity."
+      - name: ChargeLines
+        description: "Number of charge lines behind the totals."
+
+  - name: monthly_cost_summary
+    description: "Monthly cost per cloud and service category, with each category's share of the month."
+    columns:
+      - name: ChargeMonth
+        description: "Month as YYYY-MM."
+      - name: ProviderName
+        description: "AWS or Azure."
+      - name: ServiceCategory
+        description: "FOCUS service category."
+      - name: BilledCost
+        description: "Monthly BilledCost."
+      - name: EffectiveCost
+        description: "Monthly EffectiveCost."
+      - name: ChargeLines
+        description: "Number of charge lines in the month."
+      - name: PctOfMonth
+        description: "Share of the month's EffectiveCost, in percent."
