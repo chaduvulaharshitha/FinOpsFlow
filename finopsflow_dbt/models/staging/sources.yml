@@ -6,3 +6,4 @@ sources:
     tables:
       - name: raw_aws_cur
       - name: raw_azure_billing
+      - name: raw_daily_active_users

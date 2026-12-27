@@ -1,0 +1,10 @@
+BillingAccountId,ProviderName,AccountLabel,BusinessUnit,Environment
+111111111111,AWS,aws-app-prod,Customer App,Production
+222222222222,AWS,aws-app-staging,Customer App,Non-production
+333333333333,AWS,aws-data-prod,Data Platform,Production
+444444444444,AWS,aws-shared,Shared Services,Production
+555555555555,AWS,aws-sandbox,Shared Services,Non-production
+sub-aaaa-1111,Azure,az-app-prod,Customer App,Production
+sub-bbbb-2222,Azure,az-data-prod,Data Platform,Production
+sub-cccc-3333,Azure,az-data-dev,Data Platform,Non-production
+sub-dddd-4444,Azure,az-shared,Shared Services,Production

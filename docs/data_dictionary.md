@@ -70,3 +70,29 @@ All data is synthetic. Period covered: 2026-09-01 to 2026-11-30.
 
 - EffectiveCost is never higher than BilledCost.
 - An EC2 cost spike (about 8 times normal) is planted on 2026-10-16 for anomaly detection.
+
+
+## 5. User Activity and Reference Data (Week 3)
+
+### raw_daily_active_users (273 rows, from scripts/generate_dau.py)
+
+One row per day and plan tier, from 2026-09-01 to 2026-11-30. Synthetic, with a fixed random seed.
+
+| Column | Type | Meaning |
+|---|---|---|
+| ActivityDate | date | Day of the activity |
+| PlanTier | text | Free, Standard or Premium |
+| ActiveUsers | integer | Distinct active users that day |
+| ApiCalls | integer | Requests made by those users, used to allocate cost |
+
+Patterns in the data: about 0.4% daily user growth, weekends at 75 to 80% of a weekday, and calls per user of about 20 (Free), 60 (Standard) and 150 (Premium).
+
+### account_business_unit (9 rows, dbt seed)
+
+| Column | Meaning |
+|---|---|
+| BillingAccountId | AWS account id or Azure subscription id |
+| ProviderName | AWS or Azure |
+| AccountLabel | Readable name |
+| BusinessUnit | Customer App, Data Platform or Shared Services |
+| Environment | Production or Non-production |

@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: account_business_unit
+    description: "Maps each billing account to a business unit and environment. Used to allocate cost."
+    config:
+      column_types:
+        BillingAccountId: varchar
+    columns:
+      - name: BillingAccountId
+        description: "AWS account id or Azure subscription id."
+        data_tests:
+          - unique
+          - not_null
+      - name: BusinessUnit
+        description: "Customer App, Data Platform or Shared Services."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Customer App', 'Data Platform', 'Shared Services']

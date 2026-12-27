@@ -51,6 +51,8 @@ Python 3.12, DuckDB, dbt (dbt-duckdb), Parquet, pandas, scikit-learn, Plotly, St
    `py -3.12 -m venv venv`, `venv\Scripts\activate`, `pip install -r requirements.txt`
 2. Generate the data: `python scripts\generate_data.py`
 3. Load it into DuckDB: `python scripts\load_to_duckdb.py`
+   Generate user activity data and load it : 
+   `python scripts\generate_dau.py` , then `cd finopsflow_dbt` , `dbt seed`
 4. Set up dbt: put a `profiles.yml` for `finopsflow_dbt` in `%USERPROFILE%\.dbt` that points `path:` to `finopsflow.duckdb` in this folder.
 5. Build and test the models: `cd finopsflow_dbt`, `dbt run`, `dbt test`
 6. Verify the results from the project root:
@@ -69,5 +71,5 @@ Python 3.12, DuckDB, dbt (dbt-duckdb), Parquet, pandas, scikit-learn, Plotly, St
 
 - [x] Week 1: environment, mock data, DuckDB, FOCUS normalization, dbt tests, audit
 - [ ] Week 2: documentation, first dashboard, mid review
-- [ ] Week 3: unit economics (cost per user), waterfall chart
+- [ ] Week 3: unit economics (cost per user), waterfall chart. Started: daily active users data and account mapping done.
 - [ ] Week 4: anomaly detection (Isolation Forest), Sankey chart, final report
