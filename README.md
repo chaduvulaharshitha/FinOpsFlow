@@ -71,5 +71,5 @@ Python 3.12, DuckDB, dbt (dbt-duckdb), Parquet, pandas, scikit-learn, Plotly, St
 
 - [x] Week 1: environment, mock data, DuckDB, FOCUS normalization, dbt tests, audit
 - [ ] Week 2: documentation, first dashboard, mid review
-- [ ] Week 3: unit economics (cost per user), waterfall chart. Started: daily active users data and account mapping done.
+- [ ] Week 3: unit economics. Done so far: users data, account mapping, cost per business unit, cost per user per day. Next: cost allocation by plan tier, cost per Premium user, waterfall chart.
 - [ ] Week 4: anomaly detection (Isolation Forest), Sankey chart, final report

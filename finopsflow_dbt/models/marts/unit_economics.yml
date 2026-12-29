@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: daily_cost_by_business_unit
+    description: "Daily cost per cloud, business unit and environment. Built by joining daily_cost_by_account with the account_business_unit seed."
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - not_null
+      - name: BusinessUnit
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Customer App', 'Data Platform', 'Shared Services']
+      - name: EffectiveCost
+        data_tests:
+          - not_null
+
+  - name: unit_economics_daily
+    description: "One row per day: total cost, active users, API calls, cost per user, cost per 1,000 API calls and the change versus the previous 7 days."
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - unique
+          - not_null
+      - name: ActiveUsers
+        data_tests:
+          - not_null
+      - name: CostPerUser
+        description: "EffectiveCost divided by total active users that day."
+        data_tests:
+          - not_null

@@ -96,3 +96,14 @@ Patterns in the data: about 0.4% daily user growth, weekends at 75 to 80% of a w
 | AccountLabel | Readable name |
 | BusinessUnit | Customer App, Data Platform or Shared Services |
 | Environment | Production or Non-production |
+
+
+## 6. Unit Economics Models (Week 3)
+
+| Table | One row per | Main columns |
+|---|---|---|
+| stg_daily_active_users (view) | day and plan tier | ActivityDate, PlanTier, ActiveUsers, ApiCalls, CallsPerUser |
+| daily_cost_by_business_unit | day, cloud, business unit, environment | ChargeDate, ProviderName, BusinessUnit, Environment, BilledCost, EffectiveCost |
+| unit_economics_daily | day | ChargeDate, EffectiveCost, ActiveUsers, PremiumUsers, ApiCalls, CostPerUser, CostPer1kApiCalls, Prev7DayAvgCostPerUser, PctVsPrev7Days |
+
+CostPerUser = EffectiveCost / total active users. PctVsPrev7Days compares a day's cost per user with the average of the previous 7 days. On 2026-10-16 it jumps by roughly 60 to 80 percent, because the planted EC2 cost spike happens while users stay normal.
