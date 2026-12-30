@@ -107,3 +107,23 @@ Patterns in the data: about 0.4% daily user growth, weekends at 75 to 80% of a w
 | unit_economics_daily | day | ChargeDate, EffectiveCost, ActiveUsers, PremiumUsers, ApiCalls, CostPerUser, CostPer1kApiCalls, Prev7DayAvgCostPerUser, PctVsPrev7Days |
 
 CostPerUser = EffectiveCost / total active users. PctVsPrev7Days compares a day's cost per user with the average of the previous 7 days. On 2026-10-16 it jumps by roughly 60 to 80 percent, because the planted EC2 cost spike happens while users stay normal.
+
+
+## 7. Cost Allocation Models (Week 3, Day 17)
+
+### allocation_policy (3 rows, dbt seed)
+
+| BusinessUnit | PctCostedToUsers | Rationale |
+|---|---|---|
+| Customer App | 100 | The product users interact with |
+| Shared Services | 100 | Shared logging, networking and security |
+| Data Platform | 30 | Assumption: 30 percent supports user-facing features |
+
+### Models
+
+| Table | One row per | Meaning |
+|---|---|---|
+| allocated_cost_daily | day and business unit | EffectiveCost and UserFacingCost (cost x policy percentage) |
+| cost_per_user_by_tier | day and plan tier | CallShare, AllocatedCost, CostPerUser, CostPer1kApiCalls |
+
+Method: UserFacingCost of the day is split across plan tiers by their share of API calls. CostPerUser = AllocatedCost / ActiveUsers of the tier. The allocation percentage for Data Platform is an assumption and can be changed in the seed file.

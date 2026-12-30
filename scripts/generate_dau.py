@@ -18,8 +18,8 @@ COPY (
     WITH days AS (
         SELECT
             i AS day_ix,
-            DATE '{START}' + i AS ActivityDate,
-            dayofweek(DATE '{START}' + i) AS dow
+            DATE '{START}' + CAST(i AS INTEGER) AS ActivityDate,
+            dayofweek(DATE '{START}' + CAST(i AS INTEGER)) AS dow
         FROM range({DAYS}) t(i)
     ),
     tiers AS (

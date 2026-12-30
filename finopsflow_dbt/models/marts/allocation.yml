@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: allocated_cost_daily
+    description: "Daily cost per business unit and the part of it charged to end users, based on the allocation_policy seed."
+    columns:
+      - name: UserFacingCost
+        data_tests:
+          - not_null
+
+  - name: cost_per_user_by_tier
+    description: "Daily user-facing cost split across plan tiers by API call share, with cost per user and per 1,000 API calls."
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - not_null
+      - name: PlanTier
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Free', 'Standard', 'Premium']
+      - name: CostPerUser
+        description: "Allocated cost divided by active users of that tier on that day."
+        data_tests:
+          - not_null

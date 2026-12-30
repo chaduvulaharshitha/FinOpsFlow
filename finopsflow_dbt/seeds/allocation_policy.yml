@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: allocation_policy
+    description: "Share of each business unit's cost that is charged to end users. Edit this file to change the allocation rule."
+    columns:
+      - name: BusinessUnit
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['Customer App', 'Data Platform', 'Shared Services']
+      - name: PctCostedToUsers
+        data_tests:
+          - not_null

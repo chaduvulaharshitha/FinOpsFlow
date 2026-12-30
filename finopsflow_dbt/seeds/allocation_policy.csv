@@ -1,0 +1,4 @@
+BusinessUnit,PctCostedToUsers,Rationale
+Customer App,100,Runs the product that users interact with
+Shared Services,100,Shared logging networking and security used by every user
+Data Platform,30,Assumed 30 percent supports user-facing features and the rest is internal analytics
