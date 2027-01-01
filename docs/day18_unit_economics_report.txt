@@ -1,0 +1,52 @@
+===========================================================================
+FINOPSFLOW - DAY 18 UNIT ECONOMICS ANALYSIS
+===========================================================================
+
+1. DATA AVAILABILITY
+allocated_cost_daily: 273 rows
+cost_per_user_by_tier: 273 rows
+
+2. PLAN TIER VALIDATION
+Free         Records:   91 | Days:  91 | Users:    4,107,940 | API Calls:      81,466,806
+Premium      Records:   91 | Days:  91 | Users:      256,049 | API Calls:      38,230,963
+Standard     Records:   91 | Days:  91 | Users:      921,194 | API Calls:      54,633,780
+
+3. AVERAGE COST PER USER BY PLAN TIER
+Tier            Avg Users   Calls/User    Cost/User     Vs Free
+Free               45,142         19.8         3.08        1.0x
+Standard           10,123         59.3         9.22        3.0x
+Premium             2,814        149.3        23.25        7.6x
+
+4. PREMIUM USER ANALYSIS - OCTOBER 12 TO 18
+Date              Users    API Calls       Allocated    Cost/User
+2026-10-12        2,934      438,491       62,376.06        21.26
+2026-10-13        2,940      483,079       69,280.02        23.56
+2026-10-14        3,017      428,418       61,827.98        20.49
+2026-10-15        2,986      448,012       67,043.23        22.45
+2026-10-16        2,978      445,620      130,232.04        43.73
+2026-10-17        2,415      393,815       66,193.25        27.41
+2026-10-18        2,324      346,852       67,932.33        29.23
+
+5. COST SPIKE ANALYSIS
+Spike date: 2026-10-16
+Premium cost per user: $43.73
+Previous 7-day baseline: $24.16
+Increase: +80.99%
+
+6. DATA QUALITY CHECKS
+Expected 273 tier records: PASS
+Expected 91 distinct days: PASS
+Exactly three tiers per day: PASS
+No null cost-per-user values: PASS
+No negative allocated costs: PASS
+Positive active users: PASS
+
+7. ALLOCATION RECONCILIATION
+Allocated total: $27,092,119.67
+User-facing pool: $27,092,119.67
+Difference: $0.000000
+Reconciliation: PASS
+
+===========================================================================
+DAY 18 VALIDATION: SUCCESS
+===========================================================================
