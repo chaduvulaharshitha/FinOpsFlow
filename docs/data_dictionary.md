@@ -127,3 +127,52 @@ CostPerUser = EffectiveCost / total active users. PctVsPrev7Days compares a day'
 | cost_per_user_by_tier | day and plan tier | CallShare, AllocatedCost, CostPerUser, CostPer1kApiCalls |
 
 Method: UserFacingCost of the day is split across plan tiers by their share of API calls. CostPerUser = AllocatedCost / ActiveUsers of the tier. The allocation percentage for Data Platform is an assumption and can be changed in the seed file.
+
+
+## 8. Unit Economics Validation (Week 3, Day 18)
+
+### Objective
+
+Validate the cost-per-user calculations across Free, Standard and Premium subscription tiers.
+
+### Source Tables
+
+| Table | Purpose |
+|---|---|
+| allocated_cost_daily | Daily cost allocation by business unit |
+| cost_per_user_by_tier | Daily cost per user for each subscription tier |
+
+### Business Metrics
+
+| Metric | Calculation |
+|---|---|
+| CallShare | Tier API Calls / Total API Calls |
+| AllocatedCost | UserFacingCost x CallShare |
+| CostPerUser | AllocatedCost / ActiveUsers |
+| CostPer1kApiCalls | AllocatedCost x 1000 / ApiCalls |
+
+### Validation
+
+- 91 days of activity data.
+- 3 subscription tiers.
+- 273 expected tier-level records.
+- No missing cost-per-user values.
+- No negative allocated costs.
+- Daily allocation shares must add up to 100%.
+- Total allocated cost must match the user-facing cost pool.
+
+### Business Analysis
+
+Free, Standard and Premium users have different resource consumption patterns.
+
+API-call-based allocation provides a more representative estimate of the cost of supporting each subscription tier.
+
+October 16, 2026 is investigated as a planted cloud cost spike.
+
+### Python Verification
+
+Script: scripts/analyze_unit_economics.py
+
+Output: docs/day18_unit_economics_report.txt
+
+Purpose: Analyse unit economics, validate data quality, compare tier costs and reconcile allocated costs.
