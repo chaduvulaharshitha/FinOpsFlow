@@ -71,6 +71,6 @@ Python 3.12, DuckDB, dbt (dbt-duckdb), Parquet, pandas, scikit-learn, Plotly, St
 ## Roadmap
 
 - [x] Week 1: environment, mock data, DuckDB, FOCUS normalization, dbt tests, audit
-- [ ] Week 2: documentation, first dashboard, mid review
-- [ ] Week 3: Unit Economics. Completed: daily active users dataset, business unit cost models, cost allocation by plan tier, cost per Premium user and Day 18 unit economics validation. Next: cost-per-unit dashboard and waterfall chart.
+- [x] Week 2: documentation, first dashboard, mid review
+- [x] Week 3: Unit Economics. Completed: daily active users dataset, business unit cost models, cost allocation by plan tier, cost per Premium user and Day 18 unit economics validation. Next: cost-per-unit dashboard and waterfall chart.
 - [ ] Week 4: anomaly detection (Isolation Forest), Sankey chart, final report
