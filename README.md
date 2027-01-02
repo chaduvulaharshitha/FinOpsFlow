@@ -66,6 +66,7 @@ Python 3.12, DuckDB, dbt (dbt-duckdb), Parquet, pandas, scikit-learn, Plotly, St
 - The normalization audit passes: row counts and totals match the raw data.
 - A monthly cost query over all 10 million rows runs in well under 1 second (see `docs/benchmark_report.txt`).
 - A cost spike is planted in the data (EC2 on 2026-10-16) for the anomaly detection stage.
+- Anomaly detection: an Isolation Forest on daily cost per service finds the planted EC2 spike on 2026-10-16 (about 8x normal) with no false alarms, and sends a JSON alert to a webhook (scripts/detect_anomalies.py, scripts/webhook_receiver.py).
 
 ## Roadmap
 

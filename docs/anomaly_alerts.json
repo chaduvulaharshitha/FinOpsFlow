@@ -1,0 +1,47 @@
+{
+  "generated_at": "2027-01-02T20:07:24",
+  "threshold": 0.6,
+  "min_ratio": 1.5,
+  "alerts": [
+    {
+      "alert": "cloud_cost_spike",
+      "text": "ALERT: AWS: AmazonEC2 cost on 2026-10-16 is 7.9x normal ($380,103 vs $48,299)",
+      "provider": "AWS",
+      "service": "AmazonEC2",
+      "date": "2026-10-16",
+      "cost": 380102.81,
+      "normal_cost": 48299.2,
+      "extra_cost": 331803.61,
+      "ratio": 7.87,
+      "anomaly_score": 0.807,
+      "top_resources": [
+        {
+          "resource_id": "res-00846",
+          "cost": 568.15,
+          "charge_lines": 13
+        },
+        {
+          "resource_id": "res-00028",
+          "cost": 557.87,
+          "charge_lines": 15
+        },
+        {
+          "resource_id": "res-01393",
+          "cost": 555.74,
+          "charge_lines": 13
+        },
+        {
+          "resource_id": "res-00750",
+          "cost": 521.07,
+          "charge_lines": 11
+        },
+        {
+          "resource_id": "res-00498",
+          "cost": 520.17,
+          "charge_lines": 12
+        }
+      ],
+      "detected_at": "2027-01-02T20:07:24"
+    }
+  ]
+}
